@@ -133,6 +133,71 @@ more experienced engineers actually work instead of only reading finished tutori
 collaboration easier in practice: I know who is working on what, and I can reach the right person
 when a task in a team project overlaps with their area.
 
+## Bonus Task — Branch Protection & Required Signed Commits
+
+### B.1: Branch protection on `main`
+
+Configured an active repository ruleset named `main` on `daduam/devops-intro` targeting
+`refs/heads/main` with:
+
+- Require signed commits (`required_signatures`)
+- Require a pull request before merging (`pull_request`)
+- Require linear history (`required_linear_history`)
+- Block force pushes and branch deletion (`non_fast_forward`, `deletion`)
+
+![Branch protection rules for main](screenshots/lab1-branch-protection.png)
+
+Live ruleset: <https://github.com/daduam/devops-intro/rules?ref=refs%2Fheads%2Fmain>
+
+### B.2: Unsigned push attempt
+
+Created an unsigned commit on `main`:
+
+```bash
+git switch main
+git commit -S=false -s --allow-empty -m "test: unsigned commit (should fail)"
+git push origin main
+```
+
+Output (exit code 1):
+
+```
+remote: This repository moved. Please use the new location:
+remote:   git@github.com:daduam/devops-intro.git
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: Review all repository rules at https://github.com/daduam/devops-intro/rules?ref=refs%2Fheads%2Fmain
+remote:
+remote: - Changes must be made through a pull request.
+remote:
+remote: - Commits must have verified signatures.
+remote:   Found 1 violation:
+remote:
+remote:   349f0425b094db927838f5f96c8d02b9c95857d8
+remote:
+To github.com:daduam/DevOps-Intro.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'github.com/daduam/DevOps-Intro.git'
+```
+
+The exact signature rejection line: `remote: - Commits must have verified signatures.`
+
+Signing stayed enabled locally (`commit.gpgsign = true`, `gpg.format = ssh`), so subsequent
+commits on `feature/lab1` are signed and verify normally.
+
+### B.3: Reflection — Knight Capital
+
+On 1 August 2012 Knight Capital deployed new trading code to eight production servers, seven
+got the update, and one was left running old code; that stale process began firing hundreds of
+test orders per second into the live market, and the firm lost about $440 million in roughly 45
+minutes and was gone within a day. That failure was a change-management failure rather than a
+cryptography failure, so branch protection alone would not have stopped it, but a required pull
+request plus required signed commits would have forced the deploy through a reviewed, attributed
+change record instead of an ad-hoc manual push to prod. Every change reaching the prod deploy
+branch would have carried a cryptographic identity and a review trail, which is exactly the
+kind of audit evidence that makes an uncontrolled deploy obvious before it executes. Signed,
+reviewed, linear history turns "who deployed what and when" from guesswork into a verifiable
+log.
+
 ## Notes / issues encountered
 
 - Started QuickNotes once with an existing `data/notes.json`, so `/health` showed 6 notes. Removed
