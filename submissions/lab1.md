@@ -115,6 +115,24 @@ a backdoor into a release that would have compromised SSH on affected Linux syst
 commit gives reviewers a cryptographic statement that the commit was made by the holder of a
 specific key, which makes impersonation and silent tampering in a supply chain much harder.
 
+## Task 3 — GitHub Community Engagement
+
+Starred `inno-devops-labs/DevOps-Intro` (the course repo) and
+[`simple-container-com/api`](https://github.com/simple-container-com/api), and following the course
+team (@Cre-eD, @Naghme98, @pierrepicaud) plus several classmates.
+
+**Why starring repositories matters in open source.** A star is both a personal bookmark and a public
+signal: it puts a project back in front of me when I need it, and the accumulated star count tells
+other developers that a project is worth a look, which gives maintainers visibility and credit for
+work they do for free. For a tool like `simple-container-com/api`, a star is a low-cost way of
+saying "this is useful, keep going".
+
+**How following developers helps in team projects and professional growth.** Following people puts
+their activity — new repos, reviews, issues, release notes — into my feed, so I learn by watching how
+more experienced engineers actually work instead of only reading finished tutorials. It also makes
+collaboration easier in practice: I know who is working on what, and I can reach the right person
+when a task in a team project overlaps with their area.
+
 ## Notes / issues encountered
 
 - Started QuickNotes once with an existing `data/notes.json`, so `/health` showed 6 notes. Removed
